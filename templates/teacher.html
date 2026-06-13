@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Teacher Console — AI Collapse</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>body{overflow:auto;padding:2rem;font-family:ui-monospace,monospace}
+.row{display:flex;gap:.5rem;margin:1rem 0}
+button{background:#0a1b2e;color:#cfe6ff;border:1px solid #1e3a5f;
+ padding:.6rem 1rem;cursor:pointer;border-radius:4px;font-family:inherit}
+button:hover{border-color:#21d4fd}
+pre{background:#0a1422;padding:1rem;border:1px solid #1e3a5f;border-radius:6px;
+ max-height:60vh;overflow:auto;font-size:.75rem;color:#cfe6ff}</style>
+</head><body>
+<h1 style="color:#21d4fd">Teacher Console</h1>
+<p style="color:#6c8bb0">Live control of the simulation.</p>
+<div class="row">
+  <button onclick="api('/api/start')">▶ Start / Reset</button>
+  <button onclick="api('/api/pause')">⏸ Pause / Resume</button>
+  <button onclick="api('/api/inject')">⚠ Inject Crisis</button>
+</div>
+<pre id="state">loading…</pre>
+<script>
+async function api(u){await fetch(u,{method:'POST'});refresh()}
+async function refresh(){
+  const r=await fetch('/api/state');const j=await r.json();
+  document.getElementById('state').textContent=JSON.stringify(j,null,2)
+}
+setInterval(refresh,1000);refresh()
+</script></body></html>

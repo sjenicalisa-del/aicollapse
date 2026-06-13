@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Collapse — Smart City Blackout</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+<canvas id="city-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="emergency-border"></div>
+
+<!-- Intro -->
+<section id="intro">
+  <h1>AI COLLAPSE</h1>
+  <p><b>Smart City Blackout.</b> 03:47 AM. The city's central AI just went dark.
+     Traffic, power, water, hospitals — all yours to keep alive for the next 12 minutes.
+     You are the mayor. Every decision counts.</p>
+  <button id="begin-btn" class="begin-btn">Begin Simulation</button>
+  <p style="margin-top:2rem;font-size:.7rem;letter-spacing:.2em">▸ HEADPHONES RECOMMENDED ▸</p>
+</section>
+
+<!-- HUD -->
+<div id="hud">
+  <header class="topbar">
+    <div class="brand">AI COLLAPSE <small>// Crisis Command Center v2.1</small></div>
+    <div id="timer">12:00</div>
+  </header>
+
+  <main class="mid">
+    <aside class="panel">
+      <h3>City Vitals</h3>
+      <div class="meter trust"><div class="meter-label"><span>Public Trust</span><b id="m-trust">--</b></div><div class="meter-bar"><div class="meter-fill" id="f-trust"></div></div></div>
+      <div class="meter panic"><div class="meter-label"><span>Panic Level</span><b id="m-panic">--</b></div><div class="meter-bar"><div class="meter-fill" id="f-panic"></div></div></div>
+      <div class="meter"><div class="meter-label"><span>Economy</span><b id="m-economy">--</b></div><div class="meter-bar"><div class="meter-fill" id="f-economy"></div></div></div>
+      <div class="meter"><div class="meter-label"><span>Safety</span><b id="m-safety">--</b></div><div class="meter-bar"><div class="meter-fill" id="f-safety"></div></div></div>
+      <div class="meter"><div class="meter-label"><span>Infrastructure</span><b id="m-infra">--</b></div><div class="meter-bar"><div class="meter-fill" id="f-infra"></div></div></div>
+      <div style="margin-top:1rem;font-size:.75rem;color:var(--muted)">Score <b id="m-score" style="color:var(--accent);font-size:1.2rem">0</b></div>
+    </aside>
+
+    <section id="stage">
+      <div id="event-card" class="hidden">
+        <h2 id="ev-title">—</h2>
+        <p id="ev-desc">—</p>
+        <div class="decisions" id="ev-decisions"></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h3>Command Log</h3>
+      <div id="log"></div>
+      <h3 style="margin-top:1rem">Achievements</h3>
+      <div class="achievements" id="achievements"><em style="color:var(--muted)">none yet</em></div>
+    </aside>
+  </main>
+
+  <footer class="ticker">
+    <span class="pill">LIVE</span>
+    <div class="ticker-track" id="ticker">Awaiting signal…</div>
+  </footer>
+</div>
+
+<div id="toasts"></div>
+
+<section id="end">
+  <h1 id="end-title">—</h1>
+  <p id="end-sub" style="color:var(--muted);max-width:520px"></p>
+  <div style="margin-top:1rem;font-size:.9rem">Final score: <b id="end-score" style="color:var(--accent)">0</b></div>
+  <button onclick="location.reload()">Run Again</button>
+</section>
+
+<script src="{{ url_for('static', filename='js/city.js') }}"></script>
+<script src="{{ url_for('static', filename='js/audio.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
